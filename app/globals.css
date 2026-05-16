@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #14110d;
+  --canvas: #f4ede0;
+  --canvas-soft: #fbf6ec;
+  --shellac: #a86a2f;
+  --ember: #c8852f;
+  --ash: #7a6e5c;
+  --hairline: rgba(20, 17, 13, 0.10);
+  --cursor-x: 50%;
+  --cursor-y: 50%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-feature-settings: "kern", "liga", "calt", "onum";
+}
+
+p, li, blockquote {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+::selection {
+  background: var(--shellac);
+  color: var(--canvas-soft);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+.shellac-glow {
+  background: radial-gradient(
+    420px circle at var(--cursor-x) var(--cursor-y),
+    rgba(168, 106, 47, 0.16),
+    rgba(168, 106, 47, 0) 60%
+  );
+  transition: background 220ms linear;
+  pointer-events: none;
+}
+
+.draw-path {
+  stroke-dasharray: var(--len, 2000);
+  stroke-dashoffset: var(--len, 2000);
+}
+
+/* Maskiert Grünstich-Hintergründe der Modellfotos durch Mix-Blend-Mode. */
+.tone-warm {
+  filter: contrast(1.04) saturate(0.78) hue-rotate(-6deg);
+}
+.tone-warm-strong {
+  filter: contrast(1.08) saturate(0.55) hue-rotate(-10deg) brightness(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
